@@ -1,0 +1,5 @@
+{
+  "name": "CryptoStream Pro",
+  "description": "High-frequency real-time crypto ticker aggregator with client-side throttling, live visualization, and Gemini-powered technical analysis.",
+  "requestFramePermissions": []
+}
