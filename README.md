@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# 🚀 CryptoStream Pro
 
-# Run and deploy your AI Studio app
+**CryptoStream Pro** is a high-performance, real-time cryptocurrency ticker aggregator and technical analysis dashboard. It demonstrates advanced frontend engineering patterns for handling high-frequency data streams, client-side performance optimization, and integration with the Gemini 3 Flash API for automated market insights.
 
-This contains everything you need to run your app locally.
+## ✨ Core Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/107kJWEYYAbGLx73rq8Wn6sbW7NLJpq8E
+- **High-Frequency Data Streaming**: Real-time trade data via Binance WebSockets.
+- **Intelligent Throttling**: Aggregates incoming ticks into 500ms windows using a buffer/ref pattern to ensure 60FPS UI responsiveness without overwhelming the React render cycle.
+- **Dynamic Visualization**: Real-time area charts powered by Recharts with adaptive Y-axis domains.
+- **AI Market Analyst**: Integrated Gemini 3 Flash analysis that processes live session data to provide trend sentiment, confidence scores, and key support/resistance levels.
+- **Adaptive UI**: Responsive dark-mode dashboard built with Tailwind CSS and Lucide icons.
 
-## Run Locally
+## 🛠️ Technical Stack
 
-**Prerequisites:**  Node.js
+- **Framework**: React 19 (Strict Mode)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Visualization**: Recharts
+- **Icons**: Lucide React
+- **Data Source**: Binance WebSocket API
 
+## 🏗️ Architecture & Performance
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### WebSocket Throttling
+The app handles potentially hundreds of trade events per second. To prevent UI lag:
+1.  **Buffer**: Incoming trades are stored in a `useRef` array.
+2.  **Interval**: A 500ms interval pulls from the buffer, calculates Volume Weighted Average Price (VWAP), and updates the history state.
+3.  **Ref History**: A secondary history ref tracks points for the chart to avoid unnecessary re-renders during state transitions.
+
+## 🚀 Getting Started
+1.  Select a cryptocurrency from the sidebar to begin the live stream.
+3.  Allow the chart to buffer (at least 10 data points) before requesting an AI Market Analysis.
+
+## 📈 Optimization Details
+- **Linear Gradients**: Used for chart aesthetics with high performance.
+- **Memoization**: Heavy calculations are handled outside the main render loop.
+- **Sub-Component Updates**: The "Big Number" price display is updated frequently, while the expensive chart component is throttled.
+
+---
+
+*Built with ❤️ for high-performance trading interfaces.*
